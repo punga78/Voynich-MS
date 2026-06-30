@@ -1,0 +1,28 @@
+# large / binary artifacts not needed for the published results
+*.wav
+*.mp3
+*.mid
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.tif
+*.tiff
+*.fasta
+
+# large reference corpora (download separately, see dati/SOURCES.md)
+dati/corpora_riferimento/pliny.xml
+dati/corpora_riferimento/bible_en.txt
+dati/corpora_riferimento/lat_vulgate.txt
+dati/corpora_riferimento/lat_vulgate_clem.xml
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# os
+Thumbs.db
+.DS_Store
