@@ -1,89 +1,87 @@
-# A data-driven generative model that reproduces Voynichese (dependent morphological slots)
+# A dependent-slot generative model that reproduces Voynichese statistics (NOT a solution claim)
 
-**TL;DR** — Following Zandbergen's argument that any solution must present a *text-generation
-method* (not just a decoding), I built a simple generator whose only ingredients are the
-manuscript's own affix inventories, with the **root conditioning the prefix and the suffix**.
-On the Takahashi (H) herbal text it reproduces the character-level conditional entropy
-**exactly** (H2 = 2.15 bits, real vs generated) and a character-trigram profile that is
-**indistinguishable from the real text** (cosine 0.98, vs 0.95 for real-half against real-half).
-A meaningful text run through a substitution cipher **cannot** do this — substitution leaves the
-source language's entropy untouched (Latin H2 = 3.30 with or without the cipher). I am **not**
-claiming this is new (cf. Rugg 2004; Timm & Schinner 2019/2020); it is a data-driven
-reconstruction that strengthens the generative view and adds explicit multi-language
-falsification. Code + data below; happy to be told where I'm wrong.
+> **Up front, to save everyone time:**
+> - **This is *not* a solution claim.** I am not reading the text, not proposing a plaintext
+>   language, not decoding anything. The opposite: I show the text can be *generated* without any
+>   meaning, and I state explicitly that this does **not** prove the text is meaningless.
+> - **Tooling disclosure.** The analysis and code were produced with heavy AI assistance (as an
+>   engineering/scripting tool). I mention this openly. Crucially, **none of the claims rest on AI
+>   judgement** — every number below is a deterministic computation (entropy, cosine) that you can
+>   reproduce by running plain-Python scripts (standard library only). Please check it by running
+>   it, not by trusting me.
+> - **Prior art.** The generative view is not new (Rugg 2004; Timm & Schinner 2019/2020; Stolfi's
+>   word grammar). This is an independent, data-driven reconstruction, offered for critique.
+
+Repo (code + data, runnable from the root): **https://github.com/punga78/Voynich-MS**
 
 ---
 
-## 1. Framing (per voynich.nu)
+## 1. Framing
 
-I take seriously the point that a credible account must specify *how the text was produced*,
-because such a method certainly existed, and it must reproduce the documented statistical
-properties (word structure, low conditional entropy, A/B "language" variation). So I tried the
-constructive test rather than another decoding.
+Following the argument (voynich.nu) that a credible account should specify *how the text was
+produced* — a method that certainly existed, works whether or not the text is meaningful, and must
+reproduce the documented properties — I tried the constructive test instead of another decoding.
 
 ## 2. Method
 
-- Tokenise the Takahashi-transcribed text (interlinear EVA, transcriber `;H`), herbal section.
-- Decompose each word greedily into **prefix + root + suffix** using fixed affix lists derived
-  from the usual Voynichese inventory (qo-, ch-, sh-, gallows … / -y, -dy, -aiin, -edy …).
-- Build empirical distributions and a **dependent** generator: sample a root `r ~ P(r)`, then
-  `prefix ~ P(p | r)` and `suffix ~ P(s | r)`. Concatenate. No semantics, no grille, no source text.
+- Tokenise the Takahashi (`;H`) interlinear EVA text, herbal section.
+- Greedily decompose each word into **prefix + root + suffix** using fixed affix lists from the
+  usual inventory (qo-, ch-, sh-, gallows … / -y, -dy, -aiin, -edy …).
+- Build a **dependent-slot** generator: sample a root `r ~ P(r)`, then `prefix ~ P(p|r)` and
+  `suffix ~ P(s|r)`; concatenate. No semantics, no grille, no source text. (An independent-slot
+  variant is included as a baseline.)
 
-## 3. Results (37,658 words per column; full pipeline in repo)
+## 3. Results (37,658 tokens per column; full pipeline in repo)
 
-| Property | Voynich (real) | Gen v1 (independent slots) | **Gen v2 (dependent slots)** | Latin | Latin + substitution cipher |
+| Property | Voynich (real) | Indep. slots | **Dependent slots** | Latin | Latin + substitution cipher |
 |---|---|---|---|---|---|
 | H2 (char conditional entropy, bits) | 2.15 | 2.66 | **2.15** | 3.30 | 3.30 |
-| mean word length | 5.06 | 5.08 | 5.0 | 6.09 | 6.09 |
+| mean word length | 5.06 | 5.08 | ~5.0 | 6.09 | 6.09 |
 | type/token | 0.21 | 0.37 | 0.18 | 0.24 | 0.24 |
 | char-trigram cosine to real Voynich | 0.95 (self) | 0.91 | **0.98** | 0.05 | – |
 
-Sample of generated text (Gen v2):
+Generated sample (dependent slots):
 > `ol qokedy okchafdy ar ar chor qopaiin chain qokiiiody qotol opchedy aiiral oteoram ody`
 
-## 4. Why the substitution-cipher route is excluded
+## 4. Why a substitution cipher is excluded
 
-A 1:1 (or homophonic) substitution is an isomorphism on the symbol stream: it **cannot change
-the n-gram entropy**. Latin sits at H2 ≈ 3.30 before and after enciphering. Voynichese sits at
-≈ 2.1–2.3. Therefore "meaningful text + cipher" cannot, by construction, yield the manuscript's
-entropy; a generative process can and does.
+A 1:1 (or homophonic) substitution is an isomorphism on the symbol stream and **cannot change
+n-gram entropy**: Latin sits at H2 ≈ 3.30 with or without enciphering. Voynichese sits at ≈ 2.1–2.3.
+So "meaningful text + cipher" cannot, by construction, reach the manuscript's entropy; a generative
+process can and does.
 
 ## 5. Multi-language falsification (why it isn't a hidden natural language)
 
-- **Entropy** (3,000-word leveled samples): Voynich ≈ 2.3 vs Latin 3.48, Polish 3.52, Czech 3.55,
-  Croatian 3.44, Romanian 3.38. All natural languages cluster ≈ 3.3–3.5; Voynich is ~1 bit below.
-- **Automatic language-ID** (character-trigram cosine): same-language ≈ 0.96–0.99; two *different*
-  languages 0.12–0.61; raw Voynich's nearest language = **0.11** (below the floor) — an outlier,
-  with no Slavic signal (Croatian last). National reading conventions (IT/FR/DE/EN) applied to the
-  transliteration land only on Latin/Romanian, weakly (0.14–0.27), and only because the
-  transliteration key injects Latin. Pronunciation is a relabelling; it does not change sequence
-  structure.
-- **Function words absent**: high-frequency grammatical words (lat. *et/in/est*; pol. *i/w/z/się*),
-  which make up 15–40% of tokens in real text, are ~0 in any transliteration; the most frequent
-  Voynich "word" is a content-shaped form (`daiin`), not a function word.
+- **Conditional entropy** (3,000-word leveled samples): Voynich ≈ 2.3 vs Latin 3.48, Polish 3.52,
+  Czech 3.55, Croatian 3.44, Romanian 3.38. Natural languages cluster ≈ 3.3–3.5.
+- **Character-n-gram language-ID**: same-language cosine ≈ 0.96–0.99; two *different* real
+  languages 0.12–0.61; raw Voynichese's nearest language ≈ 0.11 (below the floor) — an outlier,
+  with no Slavic signal. Applying IT/FR/DE/EN reading conventions only shifts it weakly toward
+  Latin/Romance, and only because the transliteration key injects Latin. Pronunciation is a
+  relabelling; it does not change sequence structure.
+- **Function words**: high-frequency grammatical words (lat. *et/in/est*; pol. *i/w/z/się*),
+  15–40% of tokens in real text, are ~0 in any transliteration; the commonest Voynich "word" is a
+  content-shaped form (`daiin`), not a function word.
+- **Sibilant texture**: sh/ch density is high (8.1 per 100 chars vs Polish 6.4, Latin 0.1), which
+  explains the auditory "Slavic" impression some report — a surface feature, not Slavic structure.
 
 ## 6. What this does and does not show
 
-- It shows a *sufficient* generation method exists and reproduces the key signatures — i.e.,
-  **meaning is not required** to produce Voynichese. It does **not** prove the text is meaningless.
-- It does shift the burden: any meaningful-text proposal must explain why the text also matches
-  dependent-slot generation, and must beat this simpler account on the same statistics.
+- It shows a *sufficient* generation method exists and reproduces the key signatures — **meaning is
+  not required** to produce Voynichese.
+- It does **not** prove the text is meaningless. It shifts the burden: any meaningful-text proposal
+  should explain why the text also matches dependent-slot generation, and beat it on the same
+  statistics.
 
-## 7. Relation to prior work
+## 7. Open questions for the forum (genuinely asking)
 
-- Rugg (2004): Cardan-grille generation.
-- Timm & Schinner (2019/2020): self-citation / auto-copying generation (Cryptologia).
-- Stolfi: prefix–midfix–suffix ("core/mantle/crust") word paradigm.
-- This post: a *data-driven, dependent-slot* generator with explicit entropy + language-ID controls.
+1. Does the dependent-slot generator add anything beyond Timm & Schinner's self-citation model?
+2. Is my greedy, hand-specified affix decomposition inflating the entropy match? Would a learned
+   segmentation change the result?
+3. What is the cleanest way to test reproduction of the Currier A/B variation by refitting slot
+   weights per scribe (Fagin Davis 2020)?
+4. Are there properties (line-level effects, label vs running text, Grove words, etc.) that this
+   simple model is known to miss?
 
-## 8. Reproducibility
-
-All scripts and corpora samples are public (Python standard library only, run from the repo root):
-**https://github.com/punga78/Voynich-MS** — see `script/generatore_voynich.py`,
-`script/generatore_v2.py`, `script/ngram_langid.py`, `script/slave_romanze.py`,
-`script/sibilanti.py`, plus the 3,000-word leveled samples for
-Latin/Polish/Czech/Croatian/Romanian and the Voynich EVA sample in `risultati/campioni_3000/`.
-
-**Questions for the forum:** (1) Does the dependent-slot generator add anything beyond
-Timm & Schinner? (2) Is my greedy affix decomposition biasing the entropy match? (3) Best way to
-test reproduction of the Currier A/B variation by refitting slot weights per scribe (Davis 2020)?
+Happy to be told where this is wrong or already done. Everything is in the repo; please reproduce
+and push back.
