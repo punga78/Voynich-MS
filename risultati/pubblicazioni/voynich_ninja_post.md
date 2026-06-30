@@ -78,9 +78,11 @@ entropy; a generative process can and does.
 
 ## 8. Reproducibility
 
-All scripts and corpora samples are public: `generatore_voynich.py`, `generatore_v2.py`,
-`ngram_langid.py`, `slave_romanze.py`, `sibilanti.py`, plus the 3,000-word leveled samples for
-Latin/Polish/Czech/Croatian/Romanian and the Voynich EVA sample. [repo link]
+All scripts and corpora samples are public (Python standard library only, run from the repo root):
+**https://github.com/punga78/Voynich-MS** — see `script/generatore_voynich.py`,
+`script/generatore_v2.py`, `script/ngram_langid.py`, `script/slave_romanze.py`,
+`script/sibilanti.py`, plus the 3,000-word leveled samples for
+Latin/Polish/Czech/Croatian/Romanian and the Voynich EVA sample in `risultati/campioni_3000/`.
 
 **Questions for the forum:** (1) Does the dependent-slot generator add anything beyond
 Timm & Schinner? (2) Is my greedy affix decomposition biasing the entropy match? (3) Best way to
