@@ -1,0 +1,22 @@
+{
+  "title": "Voynich-MS: A dependent-slot generative model of Voynichese",
+  "upload_type": "software",
+  "description": "A data-driven reconstruction of a text-generation method for the Voynich manuscript (Beinecke MS 408), following Rene Zandbergen's argument that a credible account must specify how the text was produced and reproduce its documented statistical properties, rather than propose a decoding. A morphological generator whose only inputs are the manuscript's own affix inventories, with the root conditioning the prefix and the suffix, reproduces the character-level conditional entropy of Voynichese exactly (H2 = 2.15 bits) and a character-trigram profile statistically indistinguishable from the real text (cosine 0.98). A meaningful text run through a substitution cipher cannot do this, because substitution preserves source-language entropy (Latin stays at 3.30). Includes multi-language falsification (conditional entropy and n-gram language identification across Latin, Polish, Czech, Croatian, Romanian), a sibilant-density analysis, reproducible Python scripts (standard library only), leveled 3,000-word corpus samples, and two write-ups. The result shows that semantic content is not required to produce Voynichese; it does not prove the text is meaningless. This corroborates prior generative proposals (Rugg 2004; Timm and Schinner 2019/2020) via an independent, morphology-based route.",
+  "creators": [
+    { "name": "Zanni, Luca" }
+  ],
+  "keywords": [
+    "Voynich manuscript",
+    "Beinecke MS 408",
+    "text generation",
+    "conditional entropy",
+    "morphology",
+    "language identification",
+    "n-gram",
+    "cryptography",
+    "computational linguistics"
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "version": "1.0"
+}
