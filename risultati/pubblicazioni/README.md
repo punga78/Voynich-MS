@@ -15,7 +15,8 @@ Latin+substitution stays at H2 = **3.30** (entropy is invariant under substituti
 ## Data
 - `dati/text16e7.evt.txt` — interlinear EVA transcription (Takahashi `;H` used).
 - `dati/corpora_riferimento/` — reference corpora:
-  - `caesar.xml`, `lat.txt` (Latin); `pol.txt` (Polish, Gutenberg #31536);
+  - `caesar.xml` (Latin); `lat.txt` (English translation of Caesar, Gutenberg #10657, not used as
+    Latin); `pol.txt` (Polish, Gutenberg #31536);
     `wiki_cs.json`, `wiki_hr.json`, `wiki_ro.json` (Czech/Croatian/Romanian Wikipedia extracts).
 - `risultati/campioni_3000/` — 3,000-word leveled, normalized samples per language, plus the
   Voynich EVA sample and its Latin-valued transliteration.
