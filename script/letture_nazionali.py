@@ -20,7 +20,7 @@ def cos(a,b):
     return sum(a.get(k,0)*b.get(k,0) for k in set(a)|set(b))/(da*db)
 def wiki(l): return next(iter(json.load(open(D+f"\\wiki_{l}.json",encoding="utf-8"))["query"]["pages"].values())).get("extract","")
 P={
- "Latino":  prof(norm(open(D+r"\caesar.xml",encoding="utf-8",errors="ignore").read()+open(D+r"\lat.txt",encoding="utf-8",errors="ignore").read())[:300000]),
+ "Latino":  prof(norm(open(D+r"\caesar.xml",encoding="utf-8",errors="ignore").read())[:300000]),
  "Polacco": prof(norm(open(D+r"\pol.txt",encoding="utf-8",errors="ignore").read())[:300000]),
  "Ceco": prof(norm(wiki("cs"))), "Croato": prof(norm(wiki("hr"))), "Rumeno": prof(norm(wiki("ro"))),
  "Inglese": prof(norm(open(D+r"\bible_en.txt",encoding="utf-8",errors="ignore").read())[:300000]),

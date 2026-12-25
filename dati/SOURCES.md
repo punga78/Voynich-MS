@@ -3,8 +3,10 @@
 ## Included in this repository (small)
 - `text16e7.evt.txt` — Voynich EVA interlinear transcription (IVTFF format, community/Takahashi).
   Transcriber `;H` (Takahashi) is used throughout.
-- `corpora_riferimento/caesar.xml`, `lat.txt` — classical Latin (Caesar, *De bello gallico*, and
-  additional Latin). Source: Perseus / public-domain Latin texts.
+- `corpora_riferimento/caesar.xml` — classical Latin (Caesar, *De bello gallico*). Source: Perseus.
+- `corpora_riferimento/lat.txt` — **English, not Latin** despite its name: *"De Bello Gallico" and
+  Other Commentaries*, translated by W. A. McDevitte, Project Gutenberg #10657. It was previously
+  listed here as Latin; no script uses it as a Latin reference any more.
 - `corpora_riferimento/pol.txt` — Polish, *Pan Tadeusz* (Adam Mickiewicz), Project Gutenberg #31536.
 - `corpora_riferimento/wiki_cs.json`, `wiki_hr.json`, `wiki_ro.json` — Czech / Croatian / Romanian
   Wikipedia article extracts (article "Evropa"/"Europa"), retrieved via the MediaWiki API.

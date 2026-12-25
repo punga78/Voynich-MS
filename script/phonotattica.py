@@ -1,5 +1,5 @@
 """Test fonotattico: la riga f7r 'letta in latino' rispetta la fonotattica del latino reale?
-Confronto coi gruppi consonantici (cluster) attestati in latino (Cesare+Vulgata+lat.txt).
+Confronto coi gruppi consonantici (cluster) attestati in latino (Cesare+Vulgata).
 Baseline: latino vero (Cesare) e Voynich grezzo."""
 import re, sys
 from collections import Counter
@@ -14,7 +14,7 @@ def clusters(w):  # gruppi = run massimali di consonanti
     return re.findall(r'[^aeiou]{2,}', w)
 # latino di riferimento
 lat=[]
-for fn in ("lat.txt","caesar.xml","lat_vulgate.txt"):
+for fn in ("caesar.xml","lat_vulgate.txt"):
     lat+=words(open(D+"\\"+fn,encoding="utf-8",errors="ignore").read())
 LATCC=set(c for w in lat for c in clusters(w))
 print(f"Latino: {len(lat)} parole, {len(LATCC)} cluster consonantici attestati")

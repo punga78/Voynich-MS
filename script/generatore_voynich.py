@@ -39,7 +39,7 @@ gen=[sample(Pc)+sample(Rc)+sample(Sc) for _ in range(N)]
 # Latino reale (stesso numero di 'parole')
 def wlat(t):
     t=re.sub(r'<[^>]+>',' ',t).lower().replace('j','i').replace('v','u'); return [w for w in re.findall(r'[a-z]+',t) if len(w)>=1]
-lat=wlat(open(D+r"\caesar.xml",encoding="utf-8",errors="ignore").read()+open(D+r"\lat.txt",encoding="utf-8",errors="ignore").read())[:N]
+lat=wlat(open(D+r"\caesar.xml",encoding="utf-8",errors="ignore").read())[:N]
 # Latino + cifra a sostituzione 1:1 (alfabeto permutato)
 alpha="abcdefghilmnopqrstuvxyz"; perm=list(alpha); rng.shuffle(perm); sub=dict(zip(alpha,perm))
 latc=["".join(sub.get(ch,ch) for ch in w) for w in lat]
