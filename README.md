@@ -46,6 +46,7 @@ python script/generatore_v2.py           # dependent-slot result: H2 = 2.15, cos
 python script/slave_romanze.py           # conditional entropy across 5 natural languages
 python script/sibilanti.py               # postalveolar (sh/ch) density vs Slavic/Latin
 python script/ngram_langid.py            # language-ID outlier test (needs bible_en.txt, see SOURCES)
+python script/numeri_primi.py            # prime-number tests (lengths, positions, periods); ~1.5 min on 4 cores
 ```
 
 Scripts that need the larger corpora (pliny.xml, bible_en.txt, lat_vulgate.txt) are noted in
