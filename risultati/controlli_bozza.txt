@@ -1,0 +1,44 @@
+== 1. Testo usato: 37658 parole, tutto il manoscritto
+   erbario           11311  30.0%
+   ricette/stelle    10620  28.2%
+   balneologica       6915  18.4%
+   cosmologica        2614   6.9%
+   farmaceutica       2516   6.7%
+   solo testo         1597   4.2%
+   zodiaco            1326   3.5%
+   astronomica         759   2.0%
+
+== 2. Generatore a slot dipendenti (medie su 5 semi)
+   ingredienti: 2239 radici distinte, 4359 coppie prefisso-radice, 4266 radice-suffisso; 8052 tipi di parola reali
+                                                  reale    slot  ripesca
+   H2 (addestrato su tutto)                       2.151   2.151    2.152
+   H2 (addestrato su 1a meta'; reale = 2a meta')   2.078   2.196    2.195
+   coseno con 1a meta', addestrato su 1a          1.000   0.995    0.995
+   coseno con 2a meta', addestrato su 1a          0.953   0.945    0.946
+   % parole gia' presenti nel manoscritto         100.0    92.5    100.0
+   % parole ripetute entro le 10 precedenti         7.3     2.7      3.0
+   ('ripesca' = parole reali estratte a caso con ripetizione, senza alcun modello)
+
+== 3. Latino (Cesare) cifrato: H2 e lunghezza media
+   latino in chiaro                          3.30    6.1
+   sostituzione 1:1                          3.30    6.1
+   omofonico (67 segni)                      5.02    6.1
+   verboso (1 lettera -> 2 segni fissi)      2.08   12.2
+   Voynich                                   2.15    5.1
+
+== 4. H2 secondo la definizione
+   Voynich   tutto: con spazi 2.15, senza 2.37 | 3000 parole: con spazi 2.09, senza 2.32
+   Latino    tutto: con spazi 3.30, senza 3.44 | 3000 parole: con spazi 3.33, senza 3.49
+
+== 5. Coseno trigrammi, prima contro seconda meta' dello stesso corpus
+   Voynich   0.953  (37658 parole)
+   Latino    0.988  (51654 parole)
+   Polacco   0.961  (35757 parole)
+   Ceco      0.875  (4777 parole)
+   Croato    0.908  (6501 parole)
+   Rumeno    0.955  (13726 parole)
+
+== 6. Parole funzionali (% delle parole)
+   latino et+in+est: 5.1
+   polacco i+w+z+sie: 8.9
+   Voynich, le piu' frequenti: daiin 2.3, ol 1.4, chedy 1.3, aiin 1.2, shedy 1.1

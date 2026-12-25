@@ -1,13 +1,15 @@
 # Voynichese dependent-slot generator — reproducible code & data
 
-Companion repository for the post/paper in this folder. Demonstrates that a morphological
-**dependent-slot** generator (root conditions prefix and suffix), built only from the Voynich
-manuscript's own affix inventories, reproduces the character-level statistics of Voynichese,
-whereas a substitution-enciphered natural language cannot.
+Companion repository for the post/paper in this folder. A morphological **dependent-slot** generator
+(root conditions prefix and suffix), built from the Voynich manuscript's own prefix, root and suffix
+inventories, matches the word-internal character statistics of Voynichese.
 
-## Claim in one line
-H2(real) = H2(dependent-slot generator) = **2.15 bits**; trigram cosine to real Voynich = **0.98**;
-Latin+substitution stays at H2 = **3.30** (entropy is invariant under substitution).
+## Claim in brief
+- H2(real) = H2(dependent-slot generator) = **2.15 bits**; independent slots give 2.66.
+- Held-out trigram cosine **0.945**, vs 0.953 between the two real halves. Resampling real words at
+  random scores the same, so this does not identify slots as the production method.
+- Latin stays at H2 = **3.30** under 1:1 substitution, which is therefore excluded. Verbose and
+  homophonic ciphers change H2 and are not excluded.
 
 ## Requirements
 - Python 3.10+ (standard library only; no third-party packages).
@@ -25,7 +27,8 @@ Latin+substitution stays at H2 = **3.30** (entropy is invariant under substituti
 | Script | Produces |
 |---|---|
 | `generatore_voynich.py` | Main table: real vs independent-slot generator vs Latin vs Latin+cipher (H2, word length, type/token, langid). |
-| `generatore_v2.py` | Dependent-slot generator; H2 and trigram cosine converge to the real values. |
+| `generatore_v2.py` | Dependent-slot generator; H2 matches; its 0.98 cosine is not held out. |
+| `controlli_bozza.py` | Held-out test, word-resampling baseline, 1:1/homophonic/verbose ciphers, sections used. |
 | `ngram_langid.py` | Character-trigram language identification; Voynich as outlier vs real languages. |
 | `letture_nazionali.py` | IT/FR/DE/EN reading conventions applied to the transliteration + langid. |
 | `slave_romanze.py` | Conditional entropy across Latin/Polish/Czech/Croatian/Romanian vs Voynich. |
@@ -37,7 +40,8 @@ Latin+substitution stays at H2 = **3.30** (entropy is invariant under substituti
 ## How to run
 ```
 python script/generatore_voynich.py     # baseline table
-python script/generatore_v2.py          # dependent-slot result (H2 = 2.15, cosine 0.98)
+python script/generatore_v2.py          # dependent-slot result (H2 = 2.15)
+python script/controlli_bozza.py        # held-out test, baseline, cipher controls
 python script/ngram_langid.py           # language-ID outlier test
 python script/slave_romanze.py          # cross-language entropy
 ```
