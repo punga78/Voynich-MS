@@ -24,7 +24,7 @@ def cos(a,b):
 def loadwiki(l):
     j=json.load(open(D+f"\\wiki_{l}.json",encoding="utf-8")); return next(iter(j["query"]["pages"].values())).get("extract","")
 CORP={
- "Latino":  open(D+r"\caesar.xml",encoding="utf-8",errors="ignore").read()+open(D+r"\lat.txt",encoding="utf-8",errors="ignore").read(),
+ "Latino":  open(D+r"\caesar.xml",encoding="utf-8",errors="ignore").read(),
  "Polacco": open(D+r"\pol.txt",encoding="utf-8",errors="ignore").read(),
  "Ceco":    loadwiki("cs"), "Croato": loadwiki("hr"), "Rumeno": loadwiki("ro"),
  "Inglese": open(D+r"\bible_en.txt",encoding="utf-8",errors="ignore").read(),

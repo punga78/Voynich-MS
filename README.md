@@ -7,24 +7,32 @@ propose a decoding.
 
 ## Headline result
 
-A generator whose only inputs are the manuscript's own affix inventories, with the **root
-conditioning the prefix and the suffix**, reproduces the character-level statistics of
-Voynichese:
+A generator built from the manuscript's own prefix, root and suffix inventories, with the **root
+conditioning the prefix and the suffix**, matches the word-internal character statistics of
+Voynichese; independent slots do not:
 
-| Property | Voynich (real) | Independent slots | **Dependent slots** | Latin | Latin + substitution cipher |
+| Property | Voynich (real) | Independent slots | **Dependent slots** | Latin | Latin + 1:1 cipher |
 |---|---|---|---|---|---|
-| H2 (char conditional entropy, bits) | 2.15 | 2.66 | **2.15** | 3.30 | 3.30 |
-| mean word length | 5.06 | 5.08 | ~5.0 | 6.09 | 6.09 |
+| H2 (char conditional entropy, bits, spaces included) | 2.15 | 2.66 | **2.15** | 3.30 | 3.30 |
+| mean word length | 5.06 | 5.08 | 5.07 | 6.09 | 6.09 |
 | type/token | 0.21 | 0.37 | 0.18 | 0.24 | 0.24 |
-| char-trigram cosine to real Voynich | 0.95 (self) | 0.91 | **0.98** | 0.05 | – |
+| trigram cosine to first half of Voynich | 0.95 (2nd half) | 0.91 | 0.98 (not held out) | 0.05 | – |
 
-A meaningful text run through a substitution cipher **cannot** match this: substitution is an
-isomorphism on the symbol stream and leaves entropy unchanged (Latin stays at 3.30). Only a
-generative process reaches the Voynich's low conditional entropy.
+**How far this goes** (`script/controlli_bozza.py`):
 
-**This is not a new thesis** (cf. Rugg 2004; Timm & Schinner 2019/2020); it is an independent,
-morphology-based reconstruction with explicit multi-language falsification. It shows that
-**meaning is not required** to produce Voynichese — it does not prove the text is meaningless.
+- **Held out**, i.e. fitted on one half and tested on the other, the cosine is 0.945, against 0.953
+  between the two real halves.
+- **Resampling real words at random does equally well** (H2 2.152, held-out cosine 0.946). These
+  metrics describe word structure; they do not single out slots as the production method.
+- **Local repetition is not reproduced:** 7.3% of real words repeat one of the previous ten, against
+  2.7% of generated ones.
+- **Only 1:1 substitution is excluded.** It leaves entropy unchanged (Latin stays at 3.30), but a
+  verbose cipher brings Latin down to 2.08 and a homophonic one up to 5.02. See also Greshko's Naibbe
+  cipher ([Cryptologia 2025](https://doi.org/10.1080/01611194.2025.2566408)).
+
+**This is not a new thesis** (cf. Rugg 2004; Timm & Schinner 2020); it is an independent,
+morphology-based reconstruction with multi-language comparisons. Meaning is not required to match
+these word-internal statistics, which does not prove that the text is meaningless.
 
 ## Repository layout
 
@@ -46,25 +54,28 @@ python script/generatore_v2.py           # dependent-slot result: H2 = 2.15, cos
 python script/slave_romanze.py           # conditional entropy across 5 natural languages
 python script/sibilanti.py               # postalveolar (sh/ch) density vs Slavic/Latin
 python script/ngram_langid.py            # language-ID outlier test (needs bible_en.txt, see SOURCES)
+python script/controlli_bozza.py         # held-out test, resampling baseline, cipher controls
+python script/numeri_primi.py            # prime-number tests (lengths, positions, periods); ~1.5 min on 4 cores
 ```
 
 Scripts that need the larger corpora (pliny.xml, bible_en.txt, lat_vulgate.txt) are noted in
 `dati/SOURCES.md`; the headline generator results run with the included data.
 
-## Summary of evidence (why it is not a hidden natural language)
+## Comparison with natural languages
 
-- **Entropy:** Voynichese ≈ 2.1–2.3 bits vs 3.3–3.5 for Latin/Polish/Czech/Croatian/Romanian.
-- **Language-ID:** raw Voynichese is an outlier (nearest language ≈ 0.11, below the 0.12 floor
-  between *different* real languages); no Slavic signal.
-- **Function words** (lat. *et/in/est*; pol. *i/w/z/się*), 15–40% of tokens in real text, are ~0
-  in any transliteration; the most frequent Voynich "word" is content-shaped (`daiin`).
-- **Sibilant texture** (sh/ch) is high (8.1/100 chars), explaining the auditory "Slavic"
-  impression while not implying Slavic structure.
+- **Entropy:** Voynichese ≈ 2.1–2.4 bits, depending on sample and on whether spaces count, vs
+  3.3–3.6 for Latin/Polish/Czech/Croatian/Romanian. This excludes plain or 1:1-enciphered text in
+  such languages, not every cipher.
+- **Language-ID:** raw Voynichese is an outlier (nearest language ≈ 0.11, just below the 0.12 floor
+  between *different* real languages).
+- **`sh`/`ch` texture:** 8.1 per 100 EVA characters. EVA letters are conventional labels, not known
+  sounds, so this only explains why EVA read aloud can sound "Slavic".
+- **Prime numbers:** no trace in lengths, positions or periodicities (`script/numeri_primi.py`).
 
 ## Data provenance
 
 - Voynich EVA transcription: community IVTFF interlinear file (Takahashi et al.).
-- Latin: *De bello gallico* (Caesar) and additional classical Latin.
+- Latin: *De bello gallico* (Caesar).
 - Polish: *Pan Tadeusz* (Project Gutenberg #31536).
 - Czech / Croatian / Romanian: Wikipedia article extracts (CC BY-SA).
 Please cite the original sources; this repository adds only analysis code and derived samples.

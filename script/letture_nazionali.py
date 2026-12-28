@@ -20,7 +20,7 @@ def cos(a,b):
     return sum(a.get(k,0)*b.get(k,0) for k in set(a)|set(b))/(da*db)
 def wiki(l): return next(iter(json.load(open(D+f"\\wiki_{l}.json",encoding="utf-8"))["query"]["pages"].values())).get("extract","")
 P={
- "Latino":  prof(norm(open(D+r"\caesar.xml",encoding="utf-8",errors="ignore").read()+open(D+r"\lat.txt",encoding="utf-8",errors="ignore").read())[:300000]),
+ "Latino":  prof(norm(open(D+r"\caesar.xml",encoding="utf-8",errors="ignore").read())[:300000]),
  "Polacco": prof(norm(open(D+r"\pol.txt",encoding="utf-8",errors="ignore").read())[:300000]),
  "Ceco": prof(norm(wiki("cs"))), "Croato": prof(norm(wiki("hr"))), "Rumeno": prof(norm(wiki("ro"))),
  "Inglese": prof(norm(open(D+r"\bible_en.txt",encoding="utf-8",errors="ignore").read())[:300000]),
@@ -38,11 +38,19 @@ DEU=[("sch","sh"),("tsch","tsh"),("ch","h"),("ei","ai"),("ie","i"),("sp","shp"),
 ENG=[("tion","shn"),("ch","tsh"),("sh","sh"),("ph","f"),("qu","kw"),("ci","si"),("ce","se"),("kn","n")]
 print(f"pavimento lingua-lingua (min cosine reale) = {floor:.2f}; media {sum(sims)/len(sims):.2f}\n")
 print(f"{'lettura':10} {'1a lingua':>9} {'sim':>5} | {'2a':>8} {'sim':>5}   verdetto")
+esiti=[]
 for name,rules in [("Latino(=)",[]),("Italiana",ITA),("Francese",FRA),("Tedesca",DEU),("Inglese",ENG)]:
     pr=prof(norm(sub(latf,rules)))
     rank=sorted(((cos(pr,P[l]),l) for l in P),reverse=True)
     (s1,l1),(s2,l2)=rank[0],rank[1]
     v="AGGANCIO" if s1>=floor else "outlier (<pavimento)"
+    esiti.append((name,s1,l1))
     print(f"{name:10} {l1:>9} {s1:5.2f} | {l2:>8} {s2:5.2f}   {v}")
-print("\n-> nessun aggancio sopra il pavimento = la pronuncia (relabeling) non crea una lingua")
-print("   che non sia gia' nella sequenza. La struttura e' invariante a come leggi i simboli.")
+# conclusione calcolata dai risultati: la riga Latino(=) (nessuna regola di lettura) fa da riferimento
+base=esiti[0][1]; ag=[n for n,s,_ in esiti if s>=floor]; su=[n for n,s,_ in esiti[1:] if s>base+0.005]
+print(f"\n-> sopra il pavimento: {len(ag)} letture su {len(esiti)}" + (f" ({', '.join(ag)})." if ag else "."))
+if base>=floor:
+    print(f"   Attenzione: anche il testo senza regole di lettura lo supera ({esiti[0][2]} {base:.2f}). La somiglianza")
+    print("   c'e' gia' nella translitterazione, fatta con una chiave latina: non prova una lingua nel Voynich.")
+if su: print(f"   Letture che AUMENTANO la somiglianza rispetto al riferimento: {', '.join(su)}.")
+else: print("   Nessuna lettura aumenta la somiglianza rispetto al riferimento: la pronuncia non aggiunge segnale.")
